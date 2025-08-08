@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zombe ShootOut</title>
+    <link rel="icon" href="pic1.JPG">
+    <style>
+        body{
+            background: #1c1c1c;
+            color: white;
+            font-family: monospace;
+            padding: 30px;
+            max-width: 500px;
+            margin: auto;
+        }
+        h2{
+            color: #e63946;
+        }
+        .section{
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #2a2a2a;
+            border-radius: 8px;
+        }
+        button{
+            background: #333;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        #log{
+            background: #333;
+            padding: 10px;
+            height: 150px;
+            overflow-y: auto;
+            font-size: 14px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Zombie Street Shootout</h2>
+    <div class="section">
+        <h3>👤Player</h3>
+        <p>Name: <span id="playerName"></span></p>
+        <p>Health: <span id="playerHealth"></span></p>
+        <p>Weapoon: <span id="playerWeapon"></span></p>
+    </div>
+    <div class="section">
+        <h3>🧟Zombie</h3>
+        <p>Name: <span id="zombieName"></span></p>
+        <p>Type: <span id="zombieType"></span></p>
+        <p>Health: <span id="zombieHealth"></span></p>
+    </div>
+
+    <div class="section">
+<button onclick="fight()">🗡Attack</button>
+    </div>
+
+    <div class="section" id="log"></div>
+  
+  <script src="index.js"></script>
+
+  <script>
+    function updateUI() {
+      document.getElementById("playerName").innerText = player.name;
+      document.getElementById("playerHealth").innerText = player.health;
+      document.getElementById("playerWeapon").innerText = player.currentWeapon;
+
+      document.getElementById("zombieName").innerText = zombie.name;
+      document.getElementById("zombieType").innerText = zombie.type;
+      document.getElementById("zombieHealth").innerText = zombie.health;
+    }
+
+    const originalLog = console.log;
+    console.log = function (message) {
+      originalLog(message);
+      const logDiv = document.getElementById("log");
+      logDiv.innerHTML += message + "<br>";
+      logDiv.scrollTop = logDiv.scrollHeight;
+    };
+
+    updateUI();
+
+    const originalFight = fight;
+    fight = function () {
+      originalFight();
+      updateUI();
+    };
+  </script>
+</body>
+</html>
